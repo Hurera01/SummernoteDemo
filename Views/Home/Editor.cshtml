@@ -1,0 +1,32 @@
+﻿@{
+    ViewData["Title"] = "Summernote Test";
+}
+
+<div class="container mt-5">
+    <h2>Summernote WYSIWYG Editor Test</h2>
+    <form asp-action="Editor" method="post">
+        <textarea id="summernote" name="content"></textarea>
+        <button type="submit" class="btn btn-primary mt-3">Submit</button>
+    </form>
+
+    @if (ViewBag.HtmlContent != null)
+    {
+            <hr />
+            <h4>Submitted HTML:</h4>
+            <div style="border:1px solid #ccc; padding:10px;">
+            @Html.Raw(ViewBag.HtmlContent)
+            </div>
+    }
+</div>
+
+<script>
+    $(document).ready(function () {
+        $('#summernote').summernote({
+            placeholder: 'Write your email content here...',
+            tabsize: 2,
+            height: 300,   // editor height
+            codeviewFilter: true,  // allow source view
+            codeviewIframeFilter: true
+        });
+    });
+</script>
